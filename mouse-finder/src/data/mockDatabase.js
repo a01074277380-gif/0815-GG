@@ -1,29 +1,29 @@
 // Helper to generate SVG paths parametrically based on CSV metadata
 const generateShell = (l, w, h, shape, hump, flare, side) => {
-  const scaledL = (l / 130) * 85; 
-  const scaledH = (h / 50) * 85;  
-  const scaledW = (w / 70) * 85;  
+  const scaledL = (l / 130) * 85;
+  const scaledH = (h / 50) * 85;
+  const scaledW = (w / 70) * 85;
 
   const cx = 50;
   const cy = 50;
-  const bottom = 85; 
+  const bottom = 85;
 
   const mtX = (nx) => cx + nx * scaledW;
-  const mtY = (ny) => cy - scaledL/2 + ny * scaledL;
-  const msX = (nx) => cx - scaledL/2 + nx * scaledL;
+  const mtY = (ny) => cy - scaledL / 2 + ny * scaledL;
+  const msX = (nx) => cx - scaledL / 2 + nx * scaledL;
   const msY = (ny) => bottom - ny * scaledH;
 
   const isErgo = shape === 'Ergonomic';
-  
-  let humpPeakX = 0.52; 
+
+  let humpPeakX = 0.52;
   if (hump.includes('Back')) humpPeakX = 0.7;
-  
-  let flareMod = 0; 
+
+  let flareMod = 0;
   if (flare.includes('Flat')) flareMod = -0.02;
-  if (flare.includes('Inward')) flareMod = -0.05; 
+  if (flare.includes('Inward')) flareMod = -0.05;
   if (flare.includes('moderate') && flare.includes('Outward')) flareMod = 0.03;
 
-  let waistMod = 0; 
+  let waistMod = 0;
   if (side.includes('Inward')) waistMod = -0.03;
   if (side.includes('aggressive')) waistMod = -0.06;
 
@@ -34,12 +34,12 @@ const generateShell = (l, w, h, shape, hump, flare, side) => {
     tr_waist += 0.04;
     tr_back += 0.05;
   }
-  
+
   let tl_waist = -0.46 - waistMod;
   let tl_flare = -0.48 - flareMod;
   let tl_back = -0.5;
   if (isErgo) {
-    tl_waist += 0.02; 
+    tl_waist += 0.02;
     tl_back -= 0.03;
   }
 
@@ -70,15 +70,15 @@ const generateShell = (l, w, h, shape, hump, flare, side) => {
   `;
 
   let hp = humpPeakX;
-  
+
   const sidePath = `
     M ${msX(0.08)} ${msY(0)}
     L ${msX(0.49)} ${msY(0)} L ${msX(0.49)} ${msY(-0.02)} L ${msX(0.51)} ${msY(-0.02)} L ${msX(0.51)} ${msY(0)}
     L ${msX(0.96)} ${msY(0)}
     C ${msX(0.99)} ${msY(0)}, ${msX(1.0)} ${msY(0.02)}, ${msX(1.0)} ${msY(0.1)}
-    C ${msX(1.0)} ${msY(0.4)}, ${msX(0.85 + (hp-0.52))} ${msY(0.95)}, ${msX(hp)} ${msY(1.0)}
-    L ${msX(hp)} ${msY(1.03)} L ${msX(hp-0.02)} ${msY(1.03)} L ${msX(hp-0.02)} ${msY(1.0)}
-    C ${msX(hp-0.17)} ${msY(1.0)}, ${msX(0.25)} ${msY(0.85)}, ${msX(0.18)} ${msY(0.68)}
+    C ${msX(1.0)} ${msY(0.4)}, ${msX(0.85 + (hp - 0.52))} ${msY(0.95)}, ${msX(hp)} ${msY(1.0)}
+    L ${msX(hp)} ${msY(1.03)} L ${msX(hp - 0.02)} ${msY(1.03)} L ${msX(hp - 0.02)} ${msY(1.0)}
+    C ${msX(hp - 0.17)} ${msY(1.0)}, ${msX(0.25)} ${msY(0.85)}, ${msX(0.18)} ${msY(0.68)}
     C ${msX(0.15)} ${msY(0.72)}, ${msX(0.11)} ${msY(0.72)}, ${msX(0.09)} ${msY(0.65)}
     C ${msX(0.05)} ${msY(0.5)}, ${msX(-0.01)} ${msY(0.35)}, ${msX(-0.02)} ${msY(0.3)}
     C ${msX(-0.03)} ${msY(0.26)}, ${msX(-0.01)} ${msY(0.24)}, ${msX(0.01)} ${msY(0.25)}
@@ -87,14 +87,14 @@ const generateShell = (l, w, h, shape, hump, flare, side) => {
     Z
   `;
 
-  const frontPath = `M ${cx - scaledW/2} ${bottom}
-                     L ${cx + scaledW/2} ${bottom}
-                     C ${cx + scaledW/2} ${bottom - scaledH*0.8},
-                       ${cx + scaledW*0.2} ${bottom - scaledH},
+  const frontPath = `M ${cx - scaledW / 2} ${bottom}
+                     L ${cx + scaledW / 2} ${bottom}
+                     C ${cx + scaledW / 2} ${bottom - scaledH * 0.8},
+                       ${cx + scaledW * 0.2} ${bottom - scaledH},
                        ${cx} ${bottom - scaledH}
-                     C ${cx - scaledW*0.2} ${bottom - scaledH},
-                       ${cx - scaledW/2} ${bottom - scaledH*0.8},
-                       ${cx - scaledW/2} ${bottom} Z`;
+                     C ${cx - scaledW * 0.2} ${bottom - scaledH},
+                       ${cx - scaledW / 2} ${bottom - scaledH * 0.8},
+                       ${cx - scaledW / 2} ${bottom} Z`;
 
   return {
     side_path: sidePath,
